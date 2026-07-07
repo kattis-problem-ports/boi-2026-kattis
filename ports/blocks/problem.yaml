@@ -1,0 +1,13 @@
+uuid: 7f2c1bb0-1a3b-4b1f-9a8c-3a4d5e6f7a01
+author: Antti Laaksonen
+source: Baltic Olympiad in Informatics 2026
+license: cc by-sa
+type: scoring
+validation: custom
+
+limits:
+  time_multiplier: 5
+  memory: 512
+
+grading:
+  show_test_data_groups: true

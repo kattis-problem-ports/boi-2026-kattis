@@ -1,0 +1,42 @@
+\problemname{Island}
+
+You are given an $n \times n$ grid where each cell is either land or water. The rows and columns of the grid are numbered $1, 2, \dots, n$. You can move in the grid by taking steps left, right, up or down. Two cells are connected if you can move between them in one or more steps, while staying on the same type of cell.
+
+The land cells form one connected island and the water cells form one connected ocean. The first and last rows and columns contain only water cells.
+
+Your task is to answer $q$ queries: given two land cells $(r_1, c_1)$ and $(r_2, c_2)$, what is the minimum number of steps needed to move from the first cell to the second one while staying on land?
+
+\section*{Input}
+
+The first line contains two integers $n$ and $q$: the size of the grid and the number of queries.
+
+The next $n$ lines each have $n$ characters describing the grid. ``\texttt{.}'' is a water cell and ``\texttt{\#}'' is a land cell.
+
+The next $q$ lines each have four integers $r_1$, $c_1$, $r_2$ and $c_2$: the row and column of the first cell, followed by the row and column of the second cell.
+
+\section*{Output}
+
+Print the answer to each query on separate lines.
+
+\section*{Constraints}
+
+\begin{itemize}
+    \item $3 \le n \le 1000$
+    \item $1 \le q \le 10^5$
+    \item $1 < r_1, c_1, r_2, c_2 < n$ in all queries
+\end{itemize}
+
+\section*{Scoring}
+Your solution will be tested on a set of test groups.
+To earn points for a group, you must pass all test cases in that group.
+
+\noindent
+\begin{tabular}{| l | l | p{12cm} |}
+  \hline
+  \textbf{Group} & \textbf{Points} & \textbf{Constraints} \\ \hline
+  $1$ & $10$ & $n \le 200$, $q \le 200$ \\ \hline
+  $2$ & $6$  & No row or column has any water cells between land cells. \\ \hline
+  $3$ & $16$ & No $2 \times 2$-square has only land cells. \\ \hline
+  $4$ & $28$ & No row has any water cells between land cells. \\ \hline
+  $5$ & $40$ & No additional constraints. \\ \hline
+\end{tabular}

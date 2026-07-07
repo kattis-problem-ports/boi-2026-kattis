@@ -1,0 +1,2 @@
+@ manual-tests/1.in
+@ manual-tests/2.in

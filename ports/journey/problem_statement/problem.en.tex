@@ -1,0 +1,55 @@
+\problemname{Tourist's Journey}
+\noindent
+
+A country with $n$ cities numbered $1,2,\dots,n$ is connected by $m$ two-way roads. There are at most $10$ more roads than the number of cities, but it is still possible to travel between any two cities using one or more roads.
+
+A tourist is planning a journey in the country. They have decided the following:
+\begin{itemize}
+    \item The journey will start in city $1$ and end in city $n$.
+    \item The journey should consist of exactly $k$ steps, each traveling one road.
+    \item It is not allowed to travel back and forth along the same road in two consecutive steps. It is possible, however, to travel the same road multiple times if there are other steps in between.
+\end{itemize}
+
+How many possible journey plans are there, traveling from city $1$ to city $n$ in $k$ steps? Two plans are different if they go to different cities at any step.
+
+\section*{Input}
+The first line contains three integers $n$, $m$ and $k$ ($2 \le n \le 2 \cdot 10^5$, $n-1 \le m \le n + 10$, $1 \le k \le 10^4$): the number of cities and roads in the country, as well as the number of steps in the tourist's journey.
+
+The following $m$ lines describe the roads. Each line contains two distinct integers $u$ and $v$ ($1 \le u, v \le n$, $u \neq v$), meaning that there is a road between city $u$ and city $v$. There is at most one road between two cities.
+
+\section*{Output}
+Print an integer: the number of different journey plans. Since the answer may be large, print it modulo $10^9+7$.
+
+\section*{Scoring}
+Your solution will be tested on a set of test groups.
+To earn points for a group, you must pass all test cases in that group.
+
+\noindent
+\begin{tabular}{| l | l | p{10cm} |}
+  \hline
+  \textbf{Group} & \textbf{Points} & \textbf{Constraints} \\ \hline
+  $1$ & $7$  & $n, k \le 10$ \\ \hline
+  $2$ & $8$  & $n, k \le 100$ \\ \hline
+  $3$ & $11$ & $m = n-1$ \\ \hline
+  $4$ & $29$ & $m = n-1$ or $m = n$ \\ \hline
+  $5$ & $15$ & $n \le 1000$ \\ \hline
+  $6$ & $30$ & No additional constraints. \\ \hline
+\end{tabular}
+
+\section*{Explanation of Sample 1}
+The cities and roads of the country are shown in the figure below.
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{example1.pdf}
+\end{center}
+
+The possible journey plans are:
+\begin{itemize}
+    \item $1 \rightarrow 2 \rightarrow 3 \rightarrow 1 \rightarrow 2 \rightarrow 4$
+    \item $1 \rightarrow 3 \rightarrow 2 \rightarrow 1 \rightarrow 3 \rightarrow 4$
+    \item $1 \rightarrow 2 \rightarrow 4 \rightarrow 3 \rightarrow 2 \rightarrow 4$
+    \item $1 \rightarrow 3 \rightarrow 4 \rightarrow 2 \rightarrow 3 \rightarrow 4$
+\end{itemize}
+
+\section*{Explanation of Sample 2}
+There is no valid journey plan with $4$ steps. Note that the plan $1 \rightarrow 2 \rightarrow 3 \rightarrow 2 \rightarrow 4$ is invalid because it uses the road between cities $2$ and $3$ in two consecutive steps.

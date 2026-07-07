@@ -1,0 +1,12 @@
+problem_format_version: csesv1
+type: standard
+time: 1000
+memory: 512
+scoring: default
+points:
+  - 4
+  - 13
+  - 18
+  - 23
+  - 15
+  - 27

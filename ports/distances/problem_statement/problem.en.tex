@@ -1,0 +1,39 @@
+\problemname{Distances}
+\noindent
+
+You are given integers $n$ and $k$. Your goal is to pick $n$ distinct integer points on the $xy$-plane such that for exactly $k$ pairs of points, the Euclidean distance between the points is an integer. Recall that the Euclidean distance between points $(x_1, y_1)$ and $(x_2, y_2)$ is $$\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}.$$
+
+It can be shown that a solution always exists under the constraints of this task.
+
+\section*{Input}
+The only line contains two integers, $n$ and $k$.
+
+\section*{Output}
+Print $n$ lines with the $i$th line containing two integers: the $x$ and $y$ coordinates of the $i$th point. The absolute value of every coordinate must be at most $10^9$.
+
+If there are multiple solutions, you can print any of them.
+
+\section*{Constraints}
+\begin{itemize}
+    \item $1 \le n \le 100$
+    \item $0 \le k \le n(n - 1) / 2$
+\end{itemize}
+
+\section*{Scoring}
+Your solution will be tested on a set of test groups.
+To earn points for a group, you must pass all test cases in that group.
+
+\noindent
+\begin{tabular}{| l | l | p{12cm} |}
+  \hline
+  \textbf{Group} & \textbf{Points} & \textbf{Constraints} \\ \hline
+  $1$ & $11$ & $n \le 4$ \\ \hline
+  $2$ & $4$  & $k = n(n-1)/2$ \\ \hline
+  $3$ & $6$  & $k = 0$ \\ \hline
+  $4$ & $19$ & $k \le n$ \\ \hline
+  $5$ & $22$ & $k \le n(n-1)/8$ \\ \hline
+  $6$ & $38$ & No additional constraints. \\ \hline
+\end{tabular}
+
+\section*{Explanation of Sample}
+The Euclidean distance between $(1, 1)$ and $(1, 2)$ is $1$. The distance between $(1, 2)$ and $(2, 2)$ is also $1$. However, the distance between $(1, 1)$ and $(2, 2)$ is $\sqrt 2$, which is not an integer.

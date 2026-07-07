@@ -1,0 +1,52 @@
+\problemname{Blocks}
+\noindent
+
+You have $n$ wooden blocks of $k$ different colors arranged in a line. The colors of the blocks are $c_1, c_2, \dots, c_n$, all between $1$ and $k$.
+
+A color is \emph{balanced} if the average position of blocks with that color is $(n+1)/2$. Note that this number is not necessarily an integer.
+
+\begin{center}
+\includegraphics[width=0.65\textwidth]{blocks.pdf}\\
+\small Blocks with colors $1, 2, 2, 1, 3, 1, 2$
+\end{center}
+
+For example, if $7$ blocks are arranged in the above way, the average position of color $1$ is $(1 + 4 + 6) / 3 = 11/3$, the average position of color $2$ is $(2 + 3 + 7) / 3 = 4$ and the average position of color $3$ is $5$. Since $(7+1)/2=4$, color $2$ is balanced but colors $1$ and $3$ are not.
+
+Can you order the blocks in such a way that all colors are balanced?
+
+\section*{Input}
+The first line contains a single integer $t$ ($1 \le t \le 100$), the number of test cases.
+
+The following lines describe the test cases, each consisting of two lines as follows.
+
+The first line contains two integers $n$ and $k$ ($1 \le k \le n \le 2 \cdot 10^5$), the number of blocks and the number of different colors.
+
+The second line contains the colors of the blocks $c_1, c_2, \dots, c_n$ ($1 \le c_i \le k$). There is at least one block of each color.
+
+The sum of all $n$ over all test cases is at most $2 \cdot 10^5$.
+
+\section*{Output}
+For each test case, print ``\texttt{YES}'' if a solution exists, and ``\texttt{NO}'' otherwise. If a solution exists, describe one possible order by printing $n$ integers on another line: the color of the block in each position.
+
+\section*{Scoring}
+Your solution will be tested on a set of test groups.
+To earn points for a group, you must pass all test cases in that group.
+
+\noindent
+\begin{tabular}{| l | l | p{12cm} |}
+  \hline
+  \textbf{Group} & \textbf{Points} & \textbf{Constraints} \\ \hline
+  $1$ & $4$  & $n \le 3$ \\ \hline
+  $2$ & $13$ & $n \le 15$ \\ \hline
+  $3$ & $18$ & There is at most one color that appears an odd number of times. \\ \hline
+  $4$ & $23$ & All colors appear an equal number of times. \\ \hline
+  $5$ & $15$ & $k \le 15$ \\ \hline
+  $6$ & $27$ & No additional constraints. \\ \hline
+\end{tabular}
+
+\section*{Explanation of Sample 1}
+In the output of the first test case, color $1$ is balanced because its average position is $(1 + 4 + 5 + 6) / 4 = 4$, which equals $(n + 1) / 2$. Similarly, the average position of color $2$ is $(2 + 3 + 7) / 3 = 4$. Both colors are therefore balanced.
+
+In the second test case, neither of the two possible orders make the colors balanced.
+
+In the output of the third test case, blocks with color $1$ appear at positions $1$ and $2$. The average is $3/2$, so color $1$ is balanced.

@@ -1,0 +1,12 @@
+uuid: bcd427b0-6baa-4e96-afde-c6e6cdacf7a2
+author: Antti Laaksonen, Juha Harviainen, Roope Salmi
+source: Baltic Olympiad in Informatics 2026
+license: cc by-sa
+type: scoring
+
+limits:
+  time_multiplier: 2
+  memory: 512
+
+grading:
+  show_test_data_groups: true
