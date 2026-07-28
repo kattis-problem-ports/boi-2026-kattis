@@ -1,2 +1,12 @@
-./*.pdf
+*.out
+*.pdf
+*.aux
+*.log
+*.out
+*.dvi
+.vscode/
+__pycache__/
+*.gch
+.DS_Store
+!**/problem_statement/**/*.pdf
 ./claude
