@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
-#include <signal.h>
 using namespace std;
 
 typedef long long ll;
@@ -15,16 +14,8 @@ static const long MAX_QUERIES = 10000;
 
 static mt19937 r_dev;
 
-template<typename T>
-static void shuffle_vec(T& arr) {
-    shuffle(arr.begin(), arr.end(), r_dev);
-}
-
 int main(int argc, char** argv) {
     init_io(argc, argv);
-
-    // Avoid being killed when contestant closes their pipe
-    signal(SIGPIPE, SIG_IGN);
 
     int seed, n, t, subtask;
     string mode;
@@ -91,7 +82,7 @@ int main(int argc, char** argv) {
         if (mode == "rnd") {
             perm.resize(n);
             for (int i = 0; i < n; i++) perm[i] = i+1;
-            shuffle_vec(perm);
+            shuffle(perm.begin(), perm.end(), r_dev);
         } else {
             perm = perms[rep];
         }
@@ -152,23 +143,19 @@ int main(int argc, char** argv) {
     double Q = (double)total_queries / (double)t;
 
     double score = 0.0;
-    double subtask_max = 1.0;
     if (subtask == 0) {
         // Sample mode: just verify correctness
         judge_message("sample Q=%.2f", Q);
         accept_with_score(0.0);
     } else if (subtask == 1) {
         if (n != 4) judge_error("Subtask 1 expects n=4 but got n=%d", n);
-        score = (Q <= 12.0) ? 1.0 : 0.0;
-        subtask_max = 1.0;
+        score = (Q <= 12.0) ? 5.0 : 0.0;
     } else if (subtask == 2) {
         if (n != 50) judge_error("Subtask 2 expects n=50 but got n=%d", n);
-        score = (Q <= 1225.0) ? 2.0 : 0.0;
-        subtask_max = 2.0;
+        score = (Q <= 1225.0) ? 7.0 : 0.0;
     } else if (subtask == 3) {
         if (n != 50) judge_error("Subtask 3 expects n=50 but got n=%d", n);
-        score = (Q <= 300.0) ? 3.0 : 0.0;
-        subtask_max = 3.0;
+        score = (Q <= 300.0) ? 12.0 : 0.0;
     } else { // subtask == 4
         if (n != 500) judge_error("Subtask 4 expects n=500 but got n=%d", n);
         if (Q <= 1500.0) {
@@ -179,9 +166,7 @@ int main(int argc, char** argv) {
         } else {
             score = 0.0;
         }
-        subtask_max = 76.0;
     }
 
-    judge_message("subtask=%d Q=%.2f score=%.4f / %.0f", subtask, Q, score, subtask_max);
     accept_with_score(score);
 }

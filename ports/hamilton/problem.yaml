@@ -7,7 +7,7 @@ type: scoring
 validation: custom interactive score
 
 limits:
-  time_multiplier: 5
+  time_multiplier: 1.5
   memory: 512
 
 grading:
