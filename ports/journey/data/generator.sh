@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-PPATH=$(realpath ..)
-
 . ../../../testdata_tools/gen.sh
 
 use_solution solver.cpp

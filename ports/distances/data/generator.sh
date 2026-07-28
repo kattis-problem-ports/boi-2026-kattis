@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-PPATH=$(realpath ..)
-
 . ../../../testdata_tools/gen.sh
 
 use_solution antti_full.cpp
