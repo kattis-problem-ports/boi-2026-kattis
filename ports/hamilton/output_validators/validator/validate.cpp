@@ -145,7 +145,6 @@ int main(int argc, char** argv) {
     double score = 0.0;
     if (subtask == 0) {
         // Sample mode: just verify correctness
-        judge_message("sample Q=%.2f", Q);
         accept_with_score(0.0);
     } else if (subtask == 1) {
         if (n != 4) judge_error("Subtask 1 expects n=4 but got n=%d", n);

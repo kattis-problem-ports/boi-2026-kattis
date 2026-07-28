@@ -3,7 +3,7 @@
 
 Consider a directed graph with $n$ nodes numbered $1, 2, \dots, n$. The graph is called a \emph{tournament} if there is exactly one edge between all pairs of nodes in either direction. That is, for any pair of distinct nodes $u$ and $v$, there is either an edge from $u$ to $v$ or from $v$ to $u$.
 
-A Hamiltonian cycle is a sequence $c_1, c_2, \dots, c_n$ that visits all nodes and returns back to the start, following edges in the graph. For all $1 \le i \le n-1$, there must be an edge from $c_i$ to $c_{i+1}$. Additionally, there must be an edge from $c_n$ to $c_1$.
+A Hamiltonian cycle is a sequence of distinct nodes $c_1, c_2, \dots, c_n$ that visits all nodes and returns back to the start, following edges in the graph. For all $1 \le i \le n-1$, there must be an edge from $c_i$ to $c_{i+1}$. Additionally, there must be an edge from $c_n$ to $c_1$.
 
 You can freely construct a tournament graph of $n$ nodes. The numbering of the nodes is then shuffled. By making queries on the edge directions in the shuffled graph, can you find a Hamiltonian cycle?
 
@@ -11,13 +11,23 @@ You can freely construct a tournament graph of $n$ nodes. The numbering of the n
 
 This is an interactive problem with a non-adaptive judge: the shuffled numbering for each test case is sampled uniformly at random and independently of your queries. Start by reading two integers $n$ and $t$: the number of nodes and the number of test cases.
 
-Next, print $n$ lines to describe the tournament graph. On the $u$-th of these lines, print $n$ characters ``\texttt{0}'' or ``\texttt{1}''. A character ``\texttt{1}'' at position $v$ indicates that there is an edge from $u$ to $v$. There should be no edge from $u$ to itself.
+Next, print $n$ lines to describe the tournament graph. On the $u$th of these lines, print $n$ characters ``\texttt{0}'' or ``\texttt{1}''. A character ``\texttt{1}'' at position $v$ indicates that there is an edge from $u$ to $v$. There should be no edge from $u$ to itself.
 
 Then, $t$ test cases follow. Each test case uses the same graph you provided, but the numbering is shuffled and kept secret by the grader. You may make some number of queries, after which you should report a Hamiltonian cycle.
 
 To make a query, print ``\texttt{?} $u$ $v$'', where $1 \le u, v \le n$ are distinct nodes in the shuffled graph. The grader responds with either ``\texttt{>}'' if the edge is from $u$ to $v$, or ``\texttt{<}'' if the edge is from $v$ to $u$.
 
 Once you have found a Hamiltonian cycle, print ``\texttt{!}'' followed by $n$ integers $c_1, c_2, \dots, c_n$. Note that the numbers $c_i$ should follow the shuffled numbering. The next test case begins immediately after you have printed the answer.
+
+Make sure to flush the output after \textbf{every print statement}, otherwise you may get a
+\textit{Time Limit Exceeded} verdict.
+This can be done in one of the following ways:
+
+\begin{itemize}
+  \item C++: \texttt{std::cout << std::endl;}
+  \item Python: \texttt{sys.stdout.flush()}
+  \item Java: \texttt{System.out.flush();}
+\end{itemize}
 
 \section*{Constraints}
 
@@ -26,54 +36,11 @@ Once you have found a Hamiltonian cycle, print ``\texttt{!}'' followed by $n$ in
 \item $1 \le t \le 200$
 \end{itemize}
 
-\section*{Example interaction}
-
-\begin{center}
-\begin{tabular}{l|l}
-\textbf{Read} & \textbf{Write} \\ \hline
-\texttt{5 2} & \\
-            & \texttt{01110} \\
-            & \texttt{00101} \\
-            & \texttt{00010} \\
-            & \texttt{01001} \\
-            & \texttt{10100} \\
-            & \texttt{? 1 2} \\
-\texttt{>}  & \\
-            & \texttt{? 2 3} \\
-\texttt{>}  & \\
-            & \texttt{? 3 4} \\
-\texttt{>}  & \\
-            & \texttt{? 4 5} \\
-\texttt{>}  & \\
-            & \texttt{? 5 1} \\
-\texttt{>}  & \\
-            & \texttt{! 1 2 3 4 5} \\
-            & \texttt{? 1 2} \\
-\texttt{<}  & \\
-            & \texttt{? 1 5} \\
-\texttt{>}  & \\
-            & \texttt{? 4 3} \\
-\texttt{>}  & \\
-            & \texttt{? 4 5} \\
-\texttt{<}  & \\
-            & \texttt{? 3 2} \\
-\texttt{>}  & \\
-            & \texttt{! 1 5 4 3 2} \\
-\end{tabular}
-\end{center}
-
-\emph{Explanation:} The nodes happen to be shuffled to the original order in the first test case and therefore $1, 2, 3, 4, 5$ is a Hamiltonian cycle.
-
-In the second case, the node numbers $1, 2, 3, 4, 5$ are shuffled to $2, 4, 1, 5, 3$, in this order. The sequence $1, 5, 4, 3, 2$ is indeed a Hamiltonian cycle because $3, 4, 2, 5, 1$ was one in the original graph.
-
-In the figure below, the original graph is shown on the left and the shuffled graph from the second test case is shown on the right. The two Hamiltonian cycles are highlighted in red.
-
-\begin{center}
-\includegraphics[width=0.65\textwidth]{example.pdf}
-\end{center}
 
 \section*{Scoring}
-Your solution will be tested on a set of test groups, each with $t = 200$ test cases sharing one tournament graph. In each test case, the numbering of the graph is shuffled uniformly at random and independently of all other test cases. Making more than $10^4$ queries in a single test case results in the verdict \textsc{Wrong Answer}.
+Your solution will be tested on a set of test groups, each with $t = 200$ test cases sharing one tournament graph.
+In each test case, the numbering of the graph is shuffled uniformly at random among all $n!$ possible numberings and independently of all other test cases.
+Making more than $10^4$ queries in a single test case results in the verdict \textit{Wrong Answer}.
 
 Let $Q$ be the average number of queries made by your program among all test cases in a group. To get the points for a group you must produce a valid Hamiltonian cycle in every test case and have $Q$ no greater than the specified limit.
 
@@ -81,10 +48,10 @@ Let $Q$ be the average number of queries made by your program among all test cas
 \begin{tabular}{| l | l | p{12cm} |}
   \hline
   \textbf{Group} & \textbf{Points} & \textbf{Constraints} \\ \hline
-  $1$ & $5$  & $n = 4$, $Q \le 12$ \\ \hline
-  $2$ & $7$  & $n = 50$, $Q \le 1225$ \\ \hline
-  $3$ & $12$  & $n = 50$, $Q \le 300$ \\ \hline
-  $4$ & $1$--$76$  & $n = 500$, $Q \le 1500$ \\ \hline
+  $1$ & $5$  & $n = 4, Q \le 12$ \\ \hline
+  $2$ & $7$  & $n = 50, Q \le 1225$ \\ \hline
+  $3$ & $12$  & $n = 50, Q \le 300$ \\ \hline
+  $4$ & $1$--$76$  & $n = 500, Q \le 1500$ \\ \hline
 \end{tabular}
 
 \bigskip
@@ -95,3 +62,21 @@ $$
 $$
 
 For example, if the average number of queries made by your program is $Q = 1500$, you get $1$ point from the subtask. If $Q = 1000$, you get $26$ points, and if $Q = 750$, you get $76$ points.
+
+\section*{Testing Tool}
+To facilitate the testing of your solution, we have provided a simple tool that you can download.
+See ``attachments'' at the bottom of the Kattis problem page.
+Note that the official Kattis grader differs from the provided testing tool.
+Instructions for using the tool are provided at the top of the tool in a comment.
+
+\section*{Explanation of Sample}
+
+The nodes happen to be shuffled to the original order in the first test case and therefore $1, 2, 3, 4, 5$ is a Hamiltonian cycle.
+
+In the second case, the node numbers $1, 2, 3, 4, 5$ are shuffled to $2, 4, 1, 5, 3$, in this order. The sequence $1, 5, 4, 3, 2$ is indeed a Hamiltonian cycle because $3, 4, 2, 5, 1$ was one in the original graph.
+
+In the figure below, the original graph is shown on the left and the shuffled graph from the second test case is shown on the right. The two Hamiltonian cycles are highlighted in red.
+
+\begin{center}
+\includegraphics[width=0.65\textwidth]{example.pdf}
+\end{center}
