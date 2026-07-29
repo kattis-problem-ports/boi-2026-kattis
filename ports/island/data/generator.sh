@@ -3,7 +3,7 @@
 . ../../../testdata_tools/gen.sh
 
 ulimit -s unlimited
-use_solution claude_model.cpp opt
+use_solution veikko_full.cpp
 
 samplegroup
 sample 1

@@ -6,8 +6,8 @@ rights_owner: Baltic Olympiad in Informatics 2026
 type: scoring
 
 limits:
-  time_multiplier: 3
-  memory: 512
+  time_multiplier: 1.2
+  memory: 1024
 
 grading:
   show_test_data_groups: true
