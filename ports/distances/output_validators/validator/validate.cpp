@@ -5,20 +5,21 @@
 #include <utility>
 using namespace std;
 
-typedef long long ll;
+using ll = long long;
+using lll = __int128;
 
-static const ll COORD_LIMIT = 1000000000LL;
+const ll COORD_LIMIT = 1e9;
 
 static bool is_perfect_square(ll d2) {
     if (d2 < 0) return false;
-    ll lo = 0, hi = 3000000000LL;
+    ll lo = 0, hi = 3e9;
     while (lo < hi) {
         ll mid = lo + (hi - lo + 1) / 2;
-        __int128 m2 = (__int128)mid * mid;
-        if (m2 <= (__int128)d2) lo = mid;
+        lll m2 = (lll)mid * mid;
+        if (m2 <= (lll)d2) lo = mid;
         else hi = mid - 1;
     }
-    return (__int128)lo * lo == (__int128)d2;
+    return (lll)lo * lo == (lll)d2;
 }
 
 int main(int argc, char **argv) {
@@ -39,17 +40,18 @@ int main(int argc, char **argv) {
                 feedback("Coordinate out of range at point %d", i + 1);
             }
         }
-        {
-            ll dummy;
-            if (sol >> dummy) {
-                feedback("Trailing output after %d points", n);
-            }
+
+        string trailing;
+        if (sol >> trailing) {
+            feedback("Trailing output after %d points", n);
         }
+
         set<pair<ll, ll>> seen;
         for (int i = 0; i < n; i++) {
-            if (!seen.insert(pts[i]).second) {
+            if (seen.count(pts[i])) {
                 feedback("Duplicate point at index %d", i + 1);
             }
+            seen.insert(pts[i]);
         }
         ll integer_pairs = 0;
         for (int i = 0; i < n; i++) {
