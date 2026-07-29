@@ -1,11 +1,12 @@
 #include "validator.h"
 
-const int MAX_N = 200000;
-const int MAX_X = 1000000000;
+const int MAX_N = 2e5;
+const int MAX_Q = 2e5;
+const int MAX_X = 1e9;
 
 void run() {
     int maxn = Arg("maxn", MAX_N);
-    int maxq = Arg("maxq", MAX_N);
+    int maxq = Arg("maxq", MAX_Q);
     int maxx = Arg("maxx", MAX_X);
     bool disjoint = Arg("disjoint", 0);
     bool permutation = Arg("permutation", 0);
