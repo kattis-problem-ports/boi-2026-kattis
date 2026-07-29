@@ -142,19 +142,19 @@ int main(int argc, char** argv) {
     // Optional: drain trailing input, but don't fail on it (process may have already exited)
     double Q = (double)total_queries / (double)t;
 
-    double score = 0.0;
+    int score;
     if (subtask == 0) {
-        // Sample mode: just verify correctness
-        accept_with_score(0.0);
+        // sample: always 0 score
+        score = 0;
     } else if (subtask == 1) {
         if (n != 4) judge_error("Subtask 1 expects n=4 but got n=%d", n);
-        score = (Q <= 12.0) ? 5.0 : 0.0;
+        score = (Q <= 12.0) ? 5 : 0;
     } else if (subtask == 2) {
         if (n != 50) judge_error("Subtask 2 expects n=50 but got n=%d", n);
-        score = (Q <= 1225.0) ? 7.0 : 0.0;
+        score = (Q <= 1225.0) ? 7 : 0;
     } else if (subtask == 3) {
         if (n != 50) judge_error("Subtask 3 expects n=50 but got n=%d", n);
-        score = (Q <= 300.0) ? 12.0 : 0.0;
+        score = (Q <= 300.0) ? 12 : 0;
     } else { // subtask == 4
         if (n != 500) judge_error("Subtask 4 expects n=500 but got n=%d", n);
         if (Q <= 1500.0) {
