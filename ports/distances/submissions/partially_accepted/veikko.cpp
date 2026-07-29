@@ -1,4 +1,16 @@
-// AC
+// Subtasks:
+// 1: AC
+// 2: AC
+// 3: AC
+// 4: AC
+// _: WA
+//
+// x is descending, so the filler points start at x.back()+1 -- just above
+// the *smallest* Pythagorean leg -- and walk upwards straight through the
+// legs x[rem..] that were generated but not used.  Whenever the filler run
+// is long enough to reach one, that filler lands on a leg and gains an extra
+// integer distance to the anchor (0, N), so the answer has k+1 pairs.
+// First broken at n=80, k=1486; 2743 of the 166750 valid inputs are wrong.
 
 #include <iostream>
 #include <vector>
