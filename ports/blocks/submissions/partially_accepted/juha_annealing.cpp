@@ -21,7 +21,7 @@ int main() {
     for (int tt = 0; tt < t; tt++) {
         int n, k;
         cin>>n>>k;
-        int cnt[n];
+        int cnt[n + 1];
         int v[n];
         vector<int> p;
         for (int i = 1; i <= k; i++) cnt[i] = 0, s[i] = 0;
