@@ -15,15 +15,29 @@ tg_manual ../data_source/group1
 
 group group2 6
 limits contiguous_rows=1 contiguous_cols=1
+tc test01
+tc test05
+tc test06
 tg_manual ../data_source/group2
 
 group group3 16
 limits no_2x2_land=1
+tc test01
+tc test04
+tc test09
+tc test10
+tc test12
 tg_manual ../data_source/group3
 
 group group4 28
 limits contiguous_rows=1
 include_group group2
+tc test09
+tc test11
+tc test12
+tc test13
+tc test26
+tc test27
 tg_manual ../data_source/group4
 
 group group5 40
